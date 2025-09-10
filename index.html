@@ -1,67 +1,278 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAP Garland, LLC</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Onyx Power Washing LLC — Pressure Washing & Exterior Cleaning</title>
+  <meta name="description" content="Onyx Power Washing LLC — driveway, house wash, roofs, gutters, storefronts & more. Call +1 534 203 7052 or email admin@dszertgjki.shop. Corona, CA 92882." />
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f0f0f0;
-      color: #333;
+    :root{
+      --ink:#0b0b0c;          /* black */
+      --panel:#141416;        /* dark panel */
+      --text:#f8f8f8;
+      --muted:#d2d2d6;
+      --gold:#ffcc00;         /* yellow */
+      --gold2:#ffe27a;
+      --ring:rgba(255,204,0,.28);
+      --max:1200px;
     }
-    header {
-      background-color: #003366;
-      color: white;
-      padding: 30px 20px;
-      text-align: center;
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--ink); color:var(--text); line-height:1.6;
     }
-    section {
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:24px}
+
+    /* NAV */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      background:rgba(12,12,14,.75); backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.08);
     }
-    h1, h2 {
-      color: #003366;
+    .nav-wrap{display:flex; align-items:center; justify-content:space-between}
+    .brand{
+      font-weight:900; letter-spacing:.4px;
+      background:linear-gradient(120deg,var(--gold),var(--gold2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
     }
-    .contact {
-      background: #fff;
-      padding: 20px;
-      border-left: 5px solid #003366;
-      margin-top: 30px;
+    .menu{display:flex; gap:18px}
+    .menu a{opacity:.9} .menu a:hover{opacity:1}
+
+    /* HERO */
+    .hero{
+      position:relative; min-height:88vh; display:flex; align-items:center; justify-content:center; text-align:center;
+      overflow:hidden; background:linear-gradient(120deg,#0f0f11,#151517);
     }
-    footer {
-      background-color: #003366;
-      color: white;
-      text-align: center;
-      padding: 15px;
-      margin-top: 50px;
+    /* diagonal stripes hint */
+    .hero::before{
+      content:""; position:absolute; inset:-20%;
+      background:
+        repeating-linear-gradient(135deg, rgba(255,204,0,.08) 0 16px, transparent 16px 40px);
+      opacity:.25; transform:rotate(.0001deg);
+    }
+    .spray{
+      position:absolute; width:1200px; height:1200px; border-radius:50%;
+      background:radial-gradient(closest-side, rgba(255,226,122,.20), transparent 65%);
+      filter:blur(28px); left:-10%; top:-25%;
+      animation:orbit 22s linear infinite;
+    }
+    @keyframes orbit{from{transform:rotate(0)} to{transform:rotate(360deg)}}
+    .hero-content{position:relative; z-index:2; padding:0 18px; max-width:920px}
+    .title{
+      font-size:clamp(34px,6vw,64px); font-weight:900; margin:0 0 10px;
+      text-shadow:0 2px 14px rgba(0,0,0,.55);
+      animation:glow 2.1s ease-in-out infinite alternate;
+    }
+    @keyframes glow{
+      from{ text-shadow:0 2px 10px rgba(0,0,0,.45), 0 0 6px rgba(255,226,122,.25)}
+      to{   text-shadow:0 2px 18px rgba(0,0,0,.65), 0 0 22px rgba(255,204,0,.45)}
+    }
+    .subtitle{opacity:.95; font-size:clamp(14px,2.2vw,18px); margin:0 0 18px}
+    .tags{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:18px}
+    .tag{
+      font-size:12px; font-weight:800; letter-spacing:.2px; color:#1a1600;
+      padding:6px 10px; border-radius:999px; background:linear-gradient(120deg,var(--gold),var(--gold2));
+    }
+    .cta-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+    .btn{
+      display:inline-block; padding:12px 20px; border-radius:14px; font-weight:800;
+      box-shadow:0 14px 32px var(--ring); transition:transform .2s ease, filter .2s ease;
+    }
+    .btn-primary{background:#fff; color:#0a0a0b}
+    .btn-primary:hover{transform:translateY(-2px); filter:brightness(1.03)}
+    .btn-ghost{background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.25)}
+    .btn-ghost:hover{transform:translateY(-2px)}
+
+    /* SECTIONS */
+    section{padding:68px 0}
+    .section-title{
+      font-size:28px; font-weight:900; margin:0 0 8px;
+      background:linear-gradient(120deg,var(--gold),var(--gold2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .muted{color:var(--muted)}
+
+    /* GALLERY */
+    .gallery{display:grid; gap:18px; grid-template-columns:repeat(2,1fr)}
+    .shot{position:relative; overflow:hidden; border-radius:16px; background:#000}
+    .shot img{width:100%; height:100%; object-fit:cover; display:block; aspect-ratio:4/3; transform:scale(1.02); transition:transform .45s ease}
+    .shot:hover img{transform:scale(1.07)}
+
+    /* FEATURES */
+    .features{background:var(--panel)}
+    .features-list{display:grid; gap:14px; max-width:920px; margin:18px auto 0}
+    .feature{
+      background:#1b1b1f; border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:14px 16px;
+      display:flex; gap:10px; align-items:flex-start; box-shadow:0 10px 24px rgba(0,0,0,.45);
+      transform:translateY(10px); opacity:0; transition:transform .6s ease, opacity .6s ease; color:#f4f4f6;
+    }
+    .feature.show{transform:none; opacity:1}
+    .dot{flex:0 0 10px; height:10px; border-radius:50%; background:linear-gradient(120deg,var(--gold),var(--gold2)); margin-top:7px}
+
+    /* COMING SOON */
+    .coming{background:#141416; text-align:center; border-top:1px solid rgba(255,255,255,.1); border-bottom:1px solid rgba(255,255,255,.1)}
+    .badge{display:inline-block; padding:6px 10px; border-radius:999px; font-size:12px; font-weight:800; background:rgba(255,204,0,.16); color:#fff2bf; border:1px solid rgba(255,204,0,.35)}
+    .marquee{margin-top:14px; white-space:nowrap; overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+    .marquee span{display:inline-block; padding:8px 14px; margin-right:16px; border-radius:999px; border:1px dashed rgba(255,204,0,.45); color:#ffeaa6; background:rgba(255,204,0,.08); animation:slide 18s linear infinite}
+    @keyframes slide{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+
+    /* CONTACT */
+    .contact-grid{display:grid; gap:18px; grid-template-columns:1.1fr .9fr}
+    .card{background:#1b1b1f; border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:18px}
+    .list{list-style:none; padding:0; margin:0}
+    .list li{padding:8px 0; border-bottom:1px dashed rgba(255,255,255,.14)}
+    .btn-send{
+      display:inline-block; margin-top:10px; padding:12px 16px; border-radius:12px; font-weight:800;
+      background:linear-gradient(120deg,var(--gold),var(--gold2)); color:#1a1600; border:0;
+      box-shadow:0 12px 28px var(--ring); cursor:pointer; transition:transform .18s ease, filter .18s ease;
+    }
+    .btn-send:hover{transform:translateY(-2px)}
+    input,textarea{
+      width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.18); outline:none;
+      background:#111113; color:#fff; font-size:16px; transition:border .15s ease, box-shadow .15s ease
+    }
+    input:focus,textarea:focus{border-color:rgba(255,204,0,.55); box-shadow:0 0 0 4px rgba(255,204,0,.18)}
+    textarea{min-height:120px; resize:vertical}
+    iframe{width:100%; height:360px; border:0; border-radius:14px}
+
+    /* FOOTER */
+    footer{padding:28px 0; text-align:center; color:#d8d8de; border-top:1px solid rgba(255,255,255,.1)}
+
+    /* Reveal */
+    .reveal{opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease}
+    .reveal.show{opacity:1; transform:none}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .gallery{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .menu{display:none}
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>CAP Garland, LLC</h1>
-    <p>Private Investment Fund</p>
+
+  <!-- NAV -->
+  <div class="nav" role="navigation" aria-label="Primary">
+    <div class="container nav-wrap">
+      <div class="brand">Onyx Power Washing LLC</div>
+      <nav class="menu">
+        <a href="#gallery">Gallery</a>
+        <a href="#services">Services</a>
+        <a href="#coming">Coming</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero" role="banner">
+    <div class="spray" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="tags">
+        <span class="tag">Residential & Commercial</span>
+        <span class="tag">Pressure & Soft Washing</span>
+      </div>
+      <h1 class="title">Restore Curb Appeal with Pro Power Washing</h1>
+      <p class="subtitle">Driveways, houses, roofs, storefronts, patios, fences—safe methods, spotless results.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Get a Free Estimate</a>
+        <a class="btn btn-ghost" href="mailto:admin@dszertgjki.shop">admin@dszertgjki.shop</a>
+        <a class="btn btn-ghost" href="tel:+15342037052">+1 534 203 7052</a>
+      </div>
+    </div>
   </header>
 
-  <section>
-    <h2>About Us</h2>
-    <p>CAP Garland, LLC is a Washington-based private investment fund focused on delivering value through diversified investment strategies.</p>
+  <!-- GALLERY -->
+  <section id="gallery" class="container">
+    <h2 class="section-title reveal">Gallery</h2>
+    <p class="muted reveal">Before/after and project highlights.</p>
+    <div class="gallery" style="margin-top:18px">
+      <figure class="shot reveal"><img src="https://www.bobvila.com/wp-content/uploads/2021/06/Power-Washing-Service-When-to-Hire-a-Professional.jpg" alt="Pro washing"></figure>
+      <figure class="shot reveal"><img src="https://img.freepik.com/premium-photo/cleaning-residential-driveway_1304075-130.jpg" alt="Driveway cleaning"></figure>
+      <figure class="shot reveal"><img src="https://avatars.mds.yandex.net/i?id=628ee8d3b1f50a77cf09dab26054f694fa1d14a4-16338923-images-thumbs&n=13" alt="House wash"></figure>
+      <figure class="shot reveal"><img src="https://i2.wp.com/res.cloudinary.com/kleenit/image/fetch/c_fill,g_auto,f_auto,dpr_auto,w_1366/https://i2.wp.com/s3-ap-southeast-2.amazonaws.com/assets.kleenit.com.au/app/uploads/2019/09/10075634/Driveway-Cleaning-Banner.jpg" alt="Commercial cleaning"></figure>
+    </div>
+  </section>
 
-    <h2>Contact</h2>
-    <div class="contact">
-      <p><strong>Address:</strong> 915 W 2nd Ave, Spokane, WA 99201</p>
-      <p><strong>Email:</strong> <a href="mailto:ryanberg@capgarland.shop">ryanberg@capgarland.shop</a></p>
-      <p><strong>Phone:</strong> (509) 822-3850</p>
+  <!-- SERVICES -->
+  <section id="services" class="features">
+    <div class="container">
+      <h2 class="section-title reveal">What We Do (5 core services)</h2>
+      <p class="muted reveal">Licensed & insured • Eco-friendly detergents • Surfaces tested first.</p>
+      <div class="features-list">
+        <div class="feature reveal"><span class="dot"></span> **Driveways, walkways & patios** — oil stain removal, gum & rust treatment.</div>
+        <div class="feature reveal"><span class="dot"></span> **House & siding soft-wash** — safe low-pressure wash for paint, vinyl & stucco.</div>
+        <div class="feature reveal"><span class="dot"></span> **Roofs & gutters** — moss, algae & debris removal with non-damage methods.</div>
+        <div class="feature reveal"><span class="dot"></span> **Commercial storefronts & parking lots** — nightly/weekly maintenance plans.</div>
+        <div class="feature reveal"><span class="dot"></span> **Fences, decks & poolsides** — brighten wood/stone and prep for sealing.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMING SOON -->
+  <section id="coming" class="coming">
+    <div class="container" style="text-align:center">
+      <span class="badge">🚧 Client Portal — Coming Soon</span>
+      <h3 class="reveal" style="margin:10px 0 6px">Online estimates, scheduling & photo reports</h3>
+      <div class="marquee" aria-hidden="true">
+        <span>Instant Quotes</span>
+        <span>Maintenance Plans</span>
+        <span>Before/After Library</span>
+        <span>Payment Center</span>
+        <span>Rain Check Policy</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="container">
+    <h2 class="section-title reveal">Contact</h2>
+    <div class="contact-grid" style="margin-top:12px">
+      <div class="card reveal">
+        <ul class="list">
+          <li><strong>Company:</strong> Onyx Power Washing LLC</li>
+          <li><strong>Email:</strong> <a href="mailto:admin@dszertgjki.shop">admin@dszertgjki.shop</a></li>
+          <li><strong>Phone:</strong> <a href="tel:+15342037052">+1 534 203 7052</a></li>
+          <li><strong>Address:</strong> Palisades Dr, Unit 303, Corona, CA 92882</li>
+        </ul>
+        <button class="btn-send" onclick="window.location.href='mailto:admin@dszertgjki.shop'">Request a Quote</button>
+      </div>
+      <div class="card reveal">
+        <form onsubmit="event.preventDefault(); window.location.href='mailto:admin@dszertgjki.shop?subject=Power%20Washing%20Estimate&body=' + encodeURIComponent(document.getElementById('msg').value);">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email" required />
+          <textarea id="msg" placeholder="Surface & size (e.g., 1200 sq ft driveway), preferred date/time"></textarea>
+          <button type="submit" class="btn-send">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="container" style="padding-top:14px">
+      <iframe
+        src="https://www.google.com/maps?q=Palisades+Dr+Unit+303,+Corona,+CA+92882&output=embed"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map to Onyx Power Washing">
+      </iframe>
     </div>
   </section>
 
   <footer>
-    &copy; 2025 CAP Garland, LLC. All rights reserved.
+    <div class="container">© <span id="year"></span> Onyx Power Washing LLC — All rights reserved.</div>
   </footer>
+
+  <script>
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+      });
+    }, {threshold:.15});
+    document.querySelectorAll('.reveal, .feature').forEach(el=>io.observe(el));
+  </script>
 </body>
 </html>
